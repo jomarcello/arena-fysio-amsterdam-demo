@@ -11,7 +11,12 @@ const nextConfig: NextConfig = {
     // your project has type errors.
     ignoreBuildErrors: true,
   },
-  /* config options here */
+  // Cache-busting for Railway deployments
+  experimental: {
+    optimizePackageImports: false,
+  },
+  // Ensure proper asset handling
+  generateBuildId: () => process.env.RAILWAY_GIT_COMMIT_SHA || Date.now().toString(),
 };
 
 export default nextConfig;
